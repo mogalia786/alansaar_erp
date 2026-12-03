@@ -267,6 +267,7 @@ stall_types = event.stall_types.all().order_by('display_order', 'name')
 ---
 
 ## Critical Gotchas
+- **Floor plan image memory**: Originals are print-resolution (up to 9917×7017, ~266 MB decoded). The web pages use 4000px copies from `static/floor_plans/display/` via `FloorPlanSection.display_url`. After replacing a section image, run `python manage.py build_floor_plan_display_images --force` and commit the new files.
 - **Gunicorn timeout**: Must keep `--timeout 120` — FNB sync makes multiple API calls that take >30s
 - **FNB URL**: Must be `api.p.fnb.co.za` (sandbox), NOT `api.i.fnb.co.za` or `api.fnb.co.za`
 - **render.yaml email password**: Exposed in YAML (`Faroq#786`) — acceptable for this private repo

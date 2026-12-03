@@ -184,7 +184,7 @@ def floor_plan_view(request, event_id, section_id=None):
     sections_data = [{
         'id': s.id,
         'name': s.name,
-        'image_url': s.section_image.url if s.section_image else '',
+        'image_url': s.display_url,
         'width': s.original_width,
         'height': s.original_height,
         'stall_count': s.stalls.count(),
@@ -197,7 +197,7 @@ def floor_plan_view(request, event_id, section_id=None):
         'active_section': {
             'id': active_section.id,
             'name': active_section.name,
-            'image_url': active_section.section_image.url if active_section.section_image else '',
+            'image_url': active_section.display_url,
             'width': active_section.original_width,
             'height': active_section.original_height,
             'scale_factor': active_section.scale_factor,

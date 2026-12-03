@@ -1,5 +1,10 @@
+import os
+
 from django.db import models
 from django.conf import settings
+from django.contrib.staticfiles import finders
+from django.contrib.staticfiles.storage import staticfiles_storage
+from django.templatetags.static import static
 
 
 class Venue(models.Model):
@@ -196,6 +201,34 @@ class FloorPlanSection(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.event.name}"
+
+    @property
+    def display_image_name(self):
+        """Static path of the downscaled copy used by the floor plan pages."""
+        if not self.section_image:
+            return ''
+        base = os.path.splitext(os.path.basename(self.section_image.name))[0]
+        return f'floor_plans/display/{base}.png'
+
+    @property
+    def display_url(self):
+        """
+        URL of a downscaled floor-plan image.
+
+        The originals are very high resolution (e.g. 9917x7017, ~266 MB once
+        decoded). Browsers on low-memory machines can fail to render those, so
+        the pages use a 4000px copy when one has been generated. If it has not
+        been generated we fall back to the original image.
+        """
+        if not self.section_image:
+            return ''
+        name = self.display_image_name
+        try:
+            if finders.find(name) or staticfiles_storage.exists(name):
+                return static(name)
+        except Exception:
+            pass
+        return self.section_image.url
 
     @property
     def pixels_per_meter(self):
