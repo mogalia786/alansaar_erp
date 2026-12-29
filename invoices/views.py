@@ -81,7 +81,7 @@ def booking_amount_incl(booking, invoice=None):
 # Early full-payment discounts: 5% of stand price if the stand is fully paid by
 # 30 Sep 2026; otherwise 2.5% if fully paid by 31 Oct 2026. Never combined (max one tier).
 EARLY_5_DEADLINE = __import__('datetime').date(2026, 9, 30)
-EARLY_25_DEADLINE = __import__('datetime').date(2027, 10, 15)
+EARLY_25_DEADLINE = __import__('datetime').date(2026, 10, 31)
 
 # Coverage is measured against the stand price; allow a small rounding tolerance
 # so a stand paid the discounted amount rounded to the nearest rand (e.g. R44 911
